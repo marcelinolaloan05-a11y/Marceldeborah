@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafin Aku Ya, Sayang 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ff6b9d; --soft:#ffe3ec; --deep:#c2185b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Poppins',sans-serif; background:linear-gradient(160deg,#fff0f5,#ffd6e5 60%,#ffc1d6); color:#5a2a3a; min-height:100vh; overflow-x:hidden; }
+  .heart { position:fixed; bottom:-40px; color:var(--pink); opacity:.7; pointer-events:none; animation:rise linear forwards; z-index:0; }
+  @keyframes rise { to { transform:translateY(-110vh) rotate(30deg); opacity:0; } }
+  section { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; text-align:center; }
+  h1,h2 { font-family:'Dancing Script',cursive; color:var(--deep); }
+  h1 { font-size:clamp(2.6rem,8vw,4.5rem); margin-bottom:12px; }
+  h2 { font-size:clamp(2.2rem,6vw,3.2rem); margin-bottom:24px; }
+  p.lead { font-size:1.1rem; max-width:520px; line-height:1.7; }
+  .btn { margin-top:28px; padding:14px 34px; border:none; border-radius:40px; background:var(--pink); color:#fff; font-size:1.05rem; font-family:inherit; cursor:pointer; box-shadow:0 8px 20px rgba(255,107,157,.4); transition:transform .2s; }
+  .btn:hover { transform:scale(1.07); }
+  .hidden { display:none !important; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; max-width:1000px; width:100%; }
+  .polaroid { background:#fff; padding:12px 12px 16px; border-radius:6px; box-shadow:0 10px 25px rgba(194,24,91,.18); transition:transform .3s; }
+  .polaroid:nth-child(odd){ transform:rotate(-2.5deg); } .polaroid:nth-child(even){ transform:rotate(2.5deg); }
+  .polaroid:hover { transform:rotate(0) scale(1.05); }
+  .photo { width:100%; aspect-ratio:3/4; background:var(--soft); border-radius:4px; display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; color:var(--deep); font-size:.9rem; }
+  .photo img { width:100%; height:100%; object-fit:cover; }
+  .caption { font-family:'Dancing Script',cursive; font-size:1.35rem; margin-top:10px; outline:none; }
+  .letter { background:#fffafc; max-width:620px; padding:40px 34px; border-radius:16px; box-shadow:0 12px 30px rgba(194,24,91,.15); text-align:left; line-height:1.9; font-size:1.05rem; }
+  .letter .sign { font-family:'Dancing Script',cursive; font-size:1.6rem; text-align:right; margin-top:20px; color:var(--deep); }
+  .choices { position:relative; display:flex; gap:20px; justify-content:center; margin-top:10px; min-height:80px; width:100%; max-width:400px; }
+  #noBtn { background:#bbb; box-shadow:none; position:relative; }
+  .hint { font-size:.85rem; opacity:.7; margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Pembuka -->
+<section id="intro">
+  <h1>Hai, Sayang 💗</h1>
+  <p class="lead">Aku tahu aku udah bikin kamu kecewa. Aku bikin halaman kecil ini khusus buat kamu... boleh kamu lihat sebentar?</p>
+  <button class="btn" onclick="go('gallery')">Buka 💌</button>
+</section>
+
+<!-- 2. Foto berdua -->
+<section id="gallery" class="hidden">
+  <h2>Moment Kita Berdua</h2>
+  <p class="hint">Klik kotak foto untuk memasukkan foto kalian · klik tulisan untuk mengubahnya</p>
+  <div class="gallery" id="gal"></div>
+  <button class="btn" onclick="go('letter')">Lanjut 💕</button>
+</section>
+
+<!-- 3. Surat -->
+<section id="letter" class="hidden">
+  <h2>Untukmu</h2>
+  <div class="letter" contenteditable="true">
+    Sayangku,<br><br>
+    Aku minta maaf. Aku sadar sikapku kemarin udah bikin kamu sedih, dan itu bukan hal yang pernah aku mau.
+    Kamu jangan sedih lagi ya, sayangku.<br><br>
+    Lihat foto-foto tadi? Itu semua momen yang aku syukuri banget. Aku pengen terus nambah kenangan kayak gitu sama kamu.
+    Aku janji bakal belajar jadi lebih baik, lebih sabar, dan lebih dengerin kamu.<br><br>
+    Maafin aku, ya?
+    <div class="sign">— Yang selalu sayang kamu</div>
+  </div>
+  <button class="btn" onclick="go('ask')">Satu pertanyaan lagi... 🥺</button>
+</section>
+
+<!-- 4. Pertanyaan -->
+<section id="ask" class="hidden">
+  <h2>Kamu mau maafin aku? 🥺</h2>
+  <div class="choices">
+    <button class="btn" id="yesBtn" onclick="go('yay')">Iya, aku maafin 💗</button>
+    <button class="btn" id="noBtn">Nggak</button>
+  </div>
+</section>
+
+<!-- 5. Akhir -->
+<section id="yay" class="hidden">
+  <h1>Makasih, Sayang! 🥰</h1>
+  <p class="lead">Aku sayang kamu banget. Aku janji akan lebih mengutamakan kamu dan berusaha untuk membuat kamu bahagia, tidak sedih lagi. Peluk jauh dulu ya 🤗💞<br><br>Makasih sayang baby 💗</p>
+</section>
+
+<input type="file" id="picker" accept="image/*" hidden>
+
+<script>
+  // Ganti nama file & caption di sini. Taruh foto di folder yang sama dengan index.html.
+  const photos = [
+    { file:'foto1.jpg', caption:'love you deborah ❤️' },
+    { file:'foto2.jpg', caption:'love you deborah ❤️' },
+    { file:'foto3.jpg', caption:'love you deborah ❤️' },
+    { file:'foto4.jpg', caption:'love you deborah ❤️' },
+    { file:'foto5.jpg', caption:'love you deborah ❤️' },
+    { file:'foto6.jpg', caption:'selamanya ❤️' },
+  ];
+
+  const gal = document.getElementById('gal'), picker = document.getElementById('picker');
+  let target = null;
+  photos.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+    card.innerHTML = `<div class="photo"><img src="${p.file}" alt=""></div>
+                      <div class="caption" contenteditable="true">${p.caption}</div>`;
+    const box = card.querySelector('.photo'), img = box.querySelector('img');
+    img.onerror = () => { box.innerHTML = '📷 Klik untuk tambah foto'; };
+    box.onclick = () => { target = box; picker.click(); };
+    gal.appendChild(card);
+  });
+  picker.onchange = () => {
+    const f = picker.files[0]; if (!f || !target) return;
+    const r = new FileReader();
+    r.onload = e => { target.innerHTML = `<img src="${e.target.result}" alt="">`; };
+    r.readAsDataURL(f); picker.value = '';
+  };
+
+  function go(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo(0,0);
+    if (id === 'yay') for (let i=0;i<40;i++) setTimeout(spawnHeart, i*60);
+  }
+
+  // Tombol "Nggak" kabur 😆
+  const noBtn = document.getElementById('noBtn');
+  const texts = ['Yakin? 🥺','Pikir lagi dong','Plis...','Nggak bisa diklik 😝','Pencet yang iya aja'];
+  let n = 0;
+  const run = () => {
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = Math.random()*(innerWidth-160) + 'px';
+    noBtn.style.top  = Math.random()*(innerHeight-60) + 'px';
+    noBtn.textContent = texts[n++ % texts.length];
+    const y = document.getElementById('yesBtn');
+    y.style.transform = `scale(${Math.min(1+n*0.12, 2)})`;
+  };
+  noBtn.addEventListener('mouseenter', run);
+  noBtn.addEventListener('click', run);
+
+  // Hati melayang
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💗','💕','💖','❤️'][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (14 + Math.random()*22) + 'px';
+    h.style.animationDuration = (5 + Math.random()*5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }
+  setInterval(spawnHeart, 600);
+</script>
+</body>
+</html>
